@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QUIET WIRING — A 2D Animated Story</title>
+  <meta
+    name="description"
+    content="A cozy 2D animated browser game about misdiagnosis, sensory overload, and discovering that your brain just learns differently."
+  />
+  <meta property="og:title" content="QUIET WIRING" />
+  <meta
+    property="og:description"
+    content="Walk through four rainy-night scenes and discover how your mind really works."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="hud-left">
+        <span class="chapter-pill" id="chapter-pill">INTRO</span>
+        <span class="chapter-name" id="chapter-name">QUIET WIRING</span>
+      </div>
+      <div class="hud-right">
+        <div class="stamp-chips" id="stamp-chips"></div>
+        <button id="sound-btn" class="hud-btn" type="button" aria-pressed="true">
+          <span class="dot"></span>
+          <span id="sound-label">RAIN ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Full 2D Canvas Viewport -->
+    <div class="canvas-stage" id="canvas-stage">
+      <canvas id="game-canvas" width="960" height="540" aria-label="QUIET WIRING 2D Game World"></canvas>
+
+      <!-- Subtitle / dialogue bar at bottom of canvas (like animated shorts) -->
+      <div class="subtitle-bar" id="subtitle-bar">
+        <p id="subtitle-text"></p>
+      </div>
+
+      <!-- Subtle floating interaction prompt -->
+      <button id="interact-btn" class="interact-btn hidden" type="button">
+        <span class="key-cap">E</span>
+        <span id="interact-label">INTERACT</span>
+      </button>
+
+      <!-- Title Overlay -->
+      <div class="overlay" id="title-overlay">
+        <div class="title-card">
+          <span class="eyebrow">AN INTERACTIVE 2D SHORT</span>
+          <h1>QUIET WIRING</h1>
+          <p>
+            Walk through four rainy scenes — from age 17 to 33 — carrying labels that never quite fit,
+            until morning finally breaks outside the window.
+          </p>
+          <button id="btn-play" class="primary-btn" type="button">PLAY →</button>
+          <div class="controls-mini">← / → or A / D to walk &nbsp;·&nbsp; Click floor or objects</div>
+        </div>
+      </div>
+
+      <!-- Stamp Flash Overlay -->
+      <div class="stamp-flash hidden" id="stamp-flash">
+        <div class="stamp-box" id="stamp-box">DEPRESSION</div>
+      </div>
+
+      <!-- Interactive Mini-Overlay (Counting 1-2-3 / Phone / Visual Graph / Epilogue) -->
+      <div class="overlay hidden" id="modal-overlay">
+        <div class="modal-card" id="modal-card"></div>
+      </div>
+
+      <!-- Subtle dB meter for Night Street scene -->
+      <div class="db-hud hidden" id="db-hud">
+        <span>STREET NOISE</span>
+        <strong id="db-num">96 dB</strong>
+      </div>
+    </div>
+
+    <!-- Compact footer / mobile controls -->
+    <footer class="bottom-hud">
+      <div class="hint-text" id="hint-text">
+        Click anywhere to walk · Artistic reflection, not medical advice.
+      </div>
+      <div class="touch-controls">
+        <button id="touch-left" class="touch-btn" type="button" aria-label="Walk left">←</button>
+        <button id="touch-right" class="touch-btn" type="button" aria-label="Walk right">→</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
